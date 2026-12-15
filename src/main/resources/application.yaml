@@ -1,0 +1,25 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/sistema_practicas
+    username: postgres
+    password: admin
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 10MB
+app:
+  jwt:
+    secret: ${JWT_SECRET:Qr5Lro2QZT6YDiDqTB+KB6oRjSvPcwWqufVkF6vHBF0=}
+    expiration-ms: 86400000
+  upload:
+    documentos-dir: uploads/documentos
+    justificaciones-dir: uploads/justificaciones
