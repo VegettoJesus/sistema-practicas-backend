@@ -14,7 +14,6 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/usuarios")
 @RequiredArgsConstructor
-// @CrossOrigin(origins = "http://localhost:4200") // mejor configurar CORS global
 public class UsuarioController {
 
     private final UsuarioService usuarioService;

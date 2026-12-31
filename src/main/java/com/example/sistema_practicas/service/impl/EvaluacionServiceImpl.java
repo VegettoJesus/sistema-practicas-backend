@@ -134,7 +134,6 @@ public class EvaluacionServiceImpl implements EvaluacionService {
         e.setPeriodo(periodo);
         e.setComentario(limpiarTexto(dto.getComentario()));
         e.setEstado(ESTADO_BORRADOR);
-        // fechaEvaluacion se setea al finalizar, no al crear.
 
         return convertirADTO(evaluacionRepository.save(e));
     }

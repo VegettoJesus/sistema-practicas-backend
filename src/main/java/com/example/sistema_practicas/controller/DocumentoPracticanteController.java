@@ -147,4 +147,11 @@ public class DocumentoPracticanteController {
     ) {
         return ResponseEntity.ok(documentoService.rechazar(id, userDetails.getId(), comentario));
     }
+
+    @GetMapping("/mis-documentos")
+    @PreAuthorize("hasRole('PRACTICANTE')")
+    public ResponseEntity<List<DocumentoPracticanteDTO>> misDocumentos(
+            @AuthenticationPrincipal CustomUserDetails userDetails) {
+        return ResponseEntity.ok(documentoService.listarPorUsuarioId(userDetails.getId()));
+    }
 }

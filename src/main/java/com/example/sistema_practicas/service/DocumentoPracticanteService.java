@@ -22,4 +22,6 @@ public interface DocumentoPracticanteService {
     DocumentoPracticanteDTO aprobar(UUID id, UUID aprobadorId);
 
     DocumentoPracticanteDTO rechazar(UUID id, UUID aprobadorId, String comentario);
+
+    List<DocumentoPracticanteDTO> listarPorUsuarioId(UUID usuarioId);
 }

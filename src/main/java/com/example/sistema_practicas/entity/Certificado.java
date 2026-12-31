@@ -30,7 +30,6 @@ public class Certificado {
     @JoinColumn(name = "area_id", nullable = false)
     private Area area;
 
-    // Corregido: El nombre del campo debe ser 'jefe', no 'jefeId'
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "jefe_id")
     private Usuario jefe;
@@ -44,7 +43,6 @@ public class Certificado {
     @Column(nullable = false)
     private LocalDate fechaEmision;
 
-    // El usuario autenticado que emite el certificado
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "emitido_por", nullable = false)
     private Usuario emitidoPor;

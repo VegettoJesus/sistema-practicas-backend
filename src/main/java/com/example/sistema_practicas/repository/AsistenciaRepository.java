@@ -6,6 +6,7 @@ import org.springframework.stereotype.Repository;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Repository
@@ -20,4 +21,7 @@ public interface AsistenciaRepository extends JpaRepository<Asistencia, UUID> {
     List<Asistencia> findByPracticanteIdAndFechaBetweenAndActivoTrue(
             UUID practicanteId, LocalDate inicio, LocalDate fin);
     boolean existsByPracticanteIdAndFechaAndActivoTrue(UUID practicanteId, LocalDate fecha);
+    Optional<Asistencia> findByPracticante_IdAndFecha(UUID practicanteId, LocalDate fecha);
+    List<Asistencia> findByPracticante_IdOrderByFechaDesc(UUID practicanteId);
+    List<Asistencia> findByPracticanteIdAndFechaBetween(UUID practicanteId, LocalDate desde, LocalDate hasta);
 }

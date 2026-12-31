@@ -20,7 +20,7 @@ import java.util.UUID;
 public class CalendarioServiceImpl implements CalendarioService {
 
     private final CalendarioRepository calendarioRepository;
-    private final FeriadoRepository feriadoRepository; // Para buscar el feriado asociado
+    private final FeriadoRepository feriadoRepository;
 
     @Override
     @Transactional(readOnly = true)

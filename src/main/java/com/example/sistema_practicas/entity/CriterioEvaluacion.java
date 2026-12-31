@@ -41,6 +41,9 @@ public class CriterioEvaluacion {
     @Column(nullable = false)
     private Boolean activo = true;
 
+    @Column(name = "auto_fill_source", length = 30)
+    private String autoFillSource;
+
     @CreationTimestamp
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;

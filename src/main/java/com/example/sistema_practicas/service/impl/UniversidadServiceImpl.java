@@ -63,7 +63,6 @@ public class UniversidadServiceImpl implements UniversidadService {
         Universidad universidad = buscarPorId(id);
         String nuevoNombre = dto.getNombre().trim();
 
-        // Si cambió el nombre, validar que no exista otra universidad con ese nombre
         if (!universidad.getNombre().equalsIgnoreCase(nuevoNombre)
                 && universidadRepository.existsByNombreIgnoreCase(nuevoNombre)) {
             throw new IllegalArgumentException("Ya existe otra universidad con el nombre: " + nuevoNombre);
@@ -83,13 +82,9 @@ public class UniversidadServiceImpl implements UniversidadService {
     @Override
     public void eliminar(UUID id) {
         Universidad universidad = buscarPorId(id);
-
-        // Baja lógica: No la borramos de la BD para no romper relaciones con practicantes
         universidad.setActivo(false);
         universidadRepository.save(universidad);
     }
-
-    // --- Helpers ---
 
     private Universidad buscarPorId(UUID id) {
         return universidadRepository.findById(id)

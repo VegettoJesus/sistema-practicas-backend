@@ -16,8 +16,6 @@ import java.util.UUID;
 public class CustomUserDetails implements UserDetails {
 
     private final Usuario usuario;
-
-    /** Acceso rápido al UUID sin tener que ir a getUsuario() */
     public UUID getId() {
         return usuario.getId();
     }

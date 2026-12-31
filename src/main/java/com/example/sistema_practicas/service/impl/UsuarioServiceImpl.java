@@ -113,14 +113,8 @@ public class UsuarioServiceImpl implements UsuarioService {
     @Override
     public void eliminar(UUID id) {
         Usuario usuario = buscarPorId(id);
-
-        // Baja lógica recomendada
         usuario.setActivo(false);
         usuarioRepository.save(usuario);
-
-        // Si realmente quieres borrado físico:
-        // usuarioRepository.delete(usuario);
-        // Pero puede fallar por FKs de practicante, asistencias, evaluaciones, etc.
     }
 
     private Usuario buscarPorId(UUID id) {
@@ -131,9 +125,6 @@ public class UsuarioServiceImpl implements UsuarioService {
     private Set<Rol> resolverRoles(List<String> nombres) {
         if (nombres == null || nombres.isEmpty()) {
             return new HashSet<>();
-            // o asignar rol por defecto:
-            // return Set.of(rolRepository.findByNombreIgnoreCase("PRACTICANTE")
-            //        .orElseThrow(() -> new IllegalArgumentException("Rol PRACTICANTE no existe")));
         }
 
         List<Rol> roles = rolRepository.findByNombreIn(nombres);

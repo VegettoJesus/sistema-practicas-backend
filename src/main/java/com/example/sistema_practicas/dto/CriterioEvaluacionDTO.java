@@ -35,5 +35,7 @@ public class CriterioEvaluacionDTO {
 
     private Boolean activo;
 
+    private String autoFillSource;
+
     private LocalDateTime createdAt;
 }

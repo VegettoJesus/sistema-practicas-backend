@@ -189,15 +189,21 @@ public class NotaServiceImpl implements NotaService {
     @Override
     @Transactional(readOnly = true)
     public BigDecimal calcularPromedioGeneralPracticante(UUID practicanteId) {
-        BigDecimal puntajeTotal = notaRepository.sumarPuntajePorPracticante(practicanteId);
-        BigDecimal pesoTotal = notaRepository.sumarPesoAplicadoPorPracticante(practicanteId);
+        BigDecimal sumPonderada = BigDecimal.ZERO;
+        BigDecimal sumPeso      = BigDecimal.ZERO;
 
-        if (pesoTotal == null || pesoTotal.compareTo(BigDecimal.ZERO) == 0) {
-            return BigDecimal.ZERO;
+        List<Nota> notas = notaRepository.findByPracticanteIdAndEvaluacionCompletada(practicanteId);
+        for (Nota n : notas) {
+            BigDecimal peso = n.getPesoAplicado() != null
+                    ? n.getPesoAplicado()
+                    : n.getCriterio().getPeso();
+            if (peso == null) continue;
+            sumPonderada = sumPonderada.add(n.getPuntaje().multiply(peso));
+            sumPeso      = sumPeso.add(peso);
         }
-        return puntajeTotal
-                .multiply(BigDecimal.valueOf(100))
-                .divide(pesoTotal, 2, RoundingMode.HALF_UP);
+
+        if (sumPeso.compareTo(BigDecimal.ZERO) == 0) return BigDecimal.ZERO;
+        return sumPonderada.divide(sumPeso, 2, RoundingMode.HALF_UP);
     }
 
     private Nota buscarPorId(UUID id) {

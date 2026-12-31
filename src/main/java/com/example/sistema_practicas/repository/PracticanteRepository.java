@@ -19,4 +19,8 @@ public interface PracticanteRepository extends JpaRepository<Practicante, UUID> 
 
     List<Practicante> findBySupervisorId(UUID supervisorId);
 
+    Optional<Practicante> findByCodigoAlumnoIgnoreCase(String codigoAlumno);
+
+    Optional<Practicante> findByUsuario_Id(UUID usuarioId);
+
 }

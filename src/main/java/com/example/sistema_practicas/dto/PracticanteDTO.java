@@ -40,4 +40,7 @@ public class PracticanteDTO {
 
     private String codigoAlumno;
     private String tipoPractica;
+
+    private UUID areaId;
+    private String areaNombre;
 }

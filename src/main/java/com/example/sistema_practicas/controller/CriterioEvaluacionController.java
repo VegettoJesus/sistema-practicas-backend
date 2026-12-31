@@ -20,19 +20,19 @@ public class CriterioEvaluacionController {
     private final CriterioEvaluacionService criterioService;
 
     @GetMapping
-    @PreAuthorize("hasAnyRole('ADMIN', 'RRHH', 'SUPERVISOR')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'RRHH', 'SUPERVISOR', 'PRACTICANTE')")
     public ResponseEntity<List<CriterioEvaluacionDTO>> listarTodos() {
         return ResponseEntity.ok(criterioService.listarTodos());
     }
 
     @GetMapping("/area/{areaId}")
-    @PreAuthorize("hasAnyRole('ADMIN', 'RRHH', 'SUPERVISOR')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'RRHH', 'SUPERVISOR', 'PRACTICANTE')")
     public ResponseEntity<List<CriterioEvaluacionDTO>> listarPorArea(@PathVariable UUID areaId) {
         return ResponseEntity.ok(criterioService.listarPorArea(areaId));
     }
 
     @GetMapping("/{id}")
-    @PreAuthorize("hasAnyRole('ADMIN', 'RRHH', 'SUPERVISOR')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'RRHH', 'SUPERVISOR', 'PRACTICANTE')")
     public ResponseEntity<CriterioEvaluacionDTO> obtener(@PathVariable UUID id) {
         return ResponseEntity.ok(criterioService.obtenerPorId(id));
     }
@@ -61,7 +61,7 @@ public class CriterioEvaluacionController {
     }
 
     @GetMapping("/globales")
-    @PreAuthorize("hasAnyRole('ADMIN', 'RRHH', 'SUPERVISOR')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'RRHH', 'SUPERVISOR', 'PRACTICANTE')")
     public ResponseEntity<List<CriterioEvaluacionDTO>> listarGlobales() {
         return ResponseEntity.ok(criterioService.listarGlobales());
     }

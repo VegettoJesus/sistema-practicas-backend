@@ -101,6 +101,7 @@ public class CriterioEvaluacionServiceImpl implements CriterioEvaluacionService 
         criterio.setNombre(dto.getNombre().trim());
         criterio.setDescripcion(dto.getDescripcion());
         criterio.setPeso(dto.getPeso());
+        criterio.setAutoFillSource(dto.getAutoFillSource());
 
         if (dto.getActivo() != null) {
             criterio.setActivo(dto.getActivo());
@@ -135,7 +136,7 @@ public class CriterioEvaluacionServiceImpl implements CriterioEvaluacionService 
         dto.setPeso(criterio.getPeso());
         dto.setActivo(criterio.getActivo());
         dto.setCreatedAt(criterio.getCreatedAt());
-
+        dto.setAutoFillSource(criterio.getAutoFillSource());
         if (criterio.getArea() != null) {
             dto.setAreaId(criterio.getArea().getId());
             dto.setAreaNombre(criterio.getArea().getNombre());

@@ -47,4 +47,12 @@ public interface NotaRepository extends JpaRepository<Nota, UUID> {
               AND n.evaluacion.activo = true
             """)
     BigDecimal sumarPesoAplicadoPorPracticante(@Param("practicanteId") UUID practicanteId);
+
+    @Query("""
+        SELECT n FROM Nota n
+        WHERE n.evaluacion.practicante.id = :practicanteId
+          AND n.evaluacion.estado = 'COMPLETADA'
+          AND n.evaluacion.activo = true
+    """)
+        List<Nota> findByPracticanteIdAndEvaluacionCompletada(@Param("practicanteId") UUID practicanteId);
 }

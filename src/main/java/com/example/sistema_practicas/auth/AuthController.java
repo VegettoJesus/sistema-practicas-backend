@@ -1,5 +1,6 @@
 package com.example.sistema_practicas.auth;
 
+import com.example.sistema_practicas.auth.dto.LoginPracticanteRequest;
 import com.example.sistema_practicas.auth.dto.LoginRequest;
 import com.example.sistema_practicas.auth.dto.LoginResponse;
 import com.example.sistema_practicas.auth.dto.RegisterRequest;
@@ -16,19 +17,19 @@ public class AuthController {
 
     private final AuthService authService;
 
-    /** Portal staff: ADMIN y SUPERVISOR */
+    /** Portal staff: ADMIN, RRHH, SUPERVISOR y demás roles */
     @PostMapping("/login")
     public ResponseEntity<LoginResponse> loginStaff(@Valid @RequestBody LoginRequest request) {
         return ResponseEntity.ok(authService.loginStaff(request));
     }
 
-    /** Portal practicante */
+    /** Portal practicante: login con código de alumno */
     @PostMapping("/login-practicante")
-    public ResponseEntity<LoginResponse> loginPracticante(@Valid @RequestBody LoginRequest request) {
+    public ResponseEntity<LoginResponse> loginPracticante(
+            @Valid @RequestBody LoginPracticanteRequest request) {
         return ResponseEntity.ok(authService.loginPracticante(request));
     }
 
-    /** Registro público (solo crea PRACTICANTE) */
     @PostMapping("/register")
     public ResponseEntity<Void> register(@Valid @RequestBody RegisterRequest request) {
         authService.register(request);

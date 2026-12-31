@@ -1,6 +1,8 @@
 package com.example.sistema_practicas.controller;
 
 import com.example.sistema_practicas.dto.EvaluacionDTO;
+import com.example.sistema_practicas.entity.Practicante;
+import com.example.sistema_practicas.repository.PracticanteRepository;
 import com.example.sistema_practicas.security.CustomUserDetails;
 import com.example.sistema_practicas.service.EvaluacionService;
 import jakarta.validation.Valid;
@@ -21,6 +23,7 @@ import java.util.UUID;
 public class EvaluacionController {
 
     private final EvaluacionService evaluacionService;
+    private final PracticanteRepository practicanteRepository;
 
     @GetMapping
     @PreAuthorize("hasAnyRole('ADMIN', 'RRHH', 'SUPERVISOR')")
@@ -154,9 +157,14 @@ public class EvaluacionController {
 
         if (hasAny(userDetails, "ROLE_SUPERVISOR")) {
             boolean esSuyo = evaluacionService.listarPorSupervisor(userDetails.getId())
-                    .stream()
-                    .anyMatch(e -> e.getId().equals(dto.getId()));
+                    .stream().anyMatch(e -> e.getId().equals(dto.getId()));
             if (esSuyo) return;
+        }
+
+        if (hasAny(userDetails, "ROLE_PRACTICANTE")) {
+            Practicante p = practicanteRepository.findByUsuarioId(userDetails.getId())
+                    .orElse(null);
+            if (p != null && p.getId().equals(dto.getPracticanteId())) return;
         }
 
         throw new AccessDeniedException("No tiene acceso a esta evaluación");

@@ -71,7 +71,6 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponse> handleGenericException(
             Exception ex, HttpServletRequest request) {
-        // Logueamos el error real en la consola para poder depurarlo
         System.err.println("ERROR NO CONTROLADO: " + ex.getMessage());
         ex.printStackTrace();
 

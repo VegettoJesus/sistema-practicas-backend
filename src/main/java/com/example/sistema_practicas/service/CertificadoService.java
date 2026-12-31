@@ -7,8 +7,12 @@ import java.util.UUID;
 
 public interface CertificadoService {
     List<CertificadoDTO> listarTodos();
+
     List<CertificadoDTO> listarMisCertificados(UUID usuarioId);
+
     CertificadoDTO obtenerPorId(UUID id);
+
     CertificadoDTO emitir(CertificadoDTO dto, UUID emitidoPorId);
+
     void anular(UUID id);
 }

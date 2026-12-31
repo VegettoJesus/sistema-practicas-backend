@@ -18,7 +18,6 @@ public class NotificacionController {
 
     private final NotificacionService notificacionService;
 
-    // Cualquier usuario logueado puede ver sus propias notificaciones
     @GetMapping("/mis-notificaciones")
     public ResponseEntity<List<NotificacionDTO>> misNotificaciones(@AuthenticationPrincipal CustomUserDetails userDetails) {
         return ResponseEntity.ok(notificacionService.listarMisNotificaciones(userDetails.getId()));

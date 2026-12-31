@@ -222,6 +222,6 @@ public class HorarioExcepcionServiceImpl implements HorarioExcepcionService {
                         "No se encontró perfil de practicante para este usuario"));
         return excepcionRepository.findActivaPorFecha(p.getId(), LocalDate.now())
                 .map(this::convertirADTO)
-                .orElse(null); // devuelve null si hoy no hay excepción
+                .orElse(null);
     }
 }

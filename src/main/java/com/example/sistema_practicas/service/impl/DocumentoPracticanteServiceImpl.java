@@ -211,4 +211,13 @@ public class DocumentoPracticanteServiceImpl implements DocumentoPracticanteServ
 
         return dto;
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<DocumentoPracticanteDTO> listarPorUsuarioId(UUID usuarioId) {
+        Practicante p = practicanteRepository.findByUsuarioId(usuarioId)
+                .orElseThrow(() -> new IllegalArgumentException(
+                        "No se encontró un perfil de practicante para este usuario"));
+        return listarPorPracticante(p.getId());
+    }
 }

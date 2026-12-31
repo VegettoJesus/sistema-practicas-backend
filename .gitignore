@@ -36,5 +36,7 @@ out/
 ### VS Code ###
 .vscode/
 
-uploads/
-!uploads/documentos/.gitkeep
+uploads/*
+!uploads/*/
+uploads/*/*
+!uploads/*/.gitkeep

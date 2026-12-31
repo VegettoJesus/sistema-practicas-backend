@@ -17,7 +17,6 @@ public class AsistenciaHistorialController {
 
     private final AsistenciaHistorialService historialService;
 
-    // Endpoint: GET /api/asistencias/{id}/historial
     @GetMapping("/{asistenciaId}/historial")
     @PreAuthorize("hasAnyRole('ADMIN', 'RRHH', 'SUPERVISOR')")
     public ResponseEntity<List<AsistenciaHistorialDTO>> listarHistorial(@PathVariable UUID asistenciaId) {

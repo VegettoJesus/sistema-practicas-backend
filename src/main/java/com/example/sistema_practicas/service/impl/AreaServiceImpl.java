@@ -102,8 +102,6 @@ public class AreaServiceImpl implements AreaService {
         areaRepository.save(area);
     }
 
-    // --- Helpers ---
-
     private Area buscarPorId(UUID id) {
         return areaRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Área no encontrada con ID: " + id));
@@ -123,7 +121,6 @@ public class AreaServiceImpl implements AreaService {
         dto.setActivo(area.getActivo());
         dto.setCreatedAt(area.getCreatedAt());
 
-        // Mapear datos del encargado (si existe)
         if (area.getEncargado() != null) {
             dto.setEncargadoId(area.getEncargado().getId());
             dto.setEncargadoNombre(area.getEncargado().getNombre() + " " + area.getEncargado().getApellido());

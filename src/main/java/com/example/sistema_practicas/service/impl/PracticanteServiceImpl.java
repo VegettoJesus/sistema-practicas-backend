@@ -169,6 +169,10 @@ public class PracticanteServiceImpl implements PracticanteService {
         if (p.getUsuario() != null) {
             dto.setUsuarioId(p.getUsuario().getId());
             dto.setNombreCompleto(p.getUsuario().getNombre() + " " + p.getUsuario().getApellido());
+            if (p.getUsuario().getArea() != null) {
+                dto.setAreaId(p.getUsuario().getArea().getId());
+                dto.setAreaNombre(p.getUsuario().getArea().getNombre());
+            }
         }
 
         if (p.getSupervisor() != null) {

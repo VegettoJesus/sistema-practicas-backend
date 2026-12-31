@@ -22,11 +22,11 @@ public interface PracticantePeriodoRepository extends JpaRepository<PracticanteP
 
     List<PracticantePeriodo> findByPeriodoId(UUID periodoId);
 
-    /** ¿Cuántas asignaciones tiene un periodo? (para validar borrado en cascada) */
+    /** ¿Cuántas asignaciones tiene un periodo? */
     @Query("SELECT COUNT(pp) FROM PracticantePeriodo pp WHERE pp.periodo.id = :periodoId")
     long countByPeriodoId(@Param("periodoId") UUID periodoId);
 
-    /** Borra todas las asignaciones de un periodo (útil al eliminar un periodo). */
+    /** Borra todas las asignaciones de un periodo. */
     @Modifying
     @Query("DELETE FROM PracticantePeriodo pp WHERE pp.periodo.id = :periodoId")
     void deleteByPeriodoId(@Param("periodoId") UUID periodoId);

@@ -53,7 +53,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 }
             }
         } catch (Exception e) {
-            // Token inválido/expirado: dejamos que el filtro siga y el endpoint protegido devuelva 401
             SecurityContextHolder.clearContext();
         }
 
